@@ -1,0 +1,41 @@
+# HomeDesk server: RustDesk OSS server 1.1.16, unmodified (AGPL-3.0).
+# See docs/SERVER.md.
+name: homedesk
+
+x-common: &common
+  image: rustdesk/rustdesk-server:1.1.16@sha256:8ecdab65deb7c84652a626380e31d11a8f1fbafd97916d57f95c20628f943c00
+  # Host networking: the server sees real client addresses, and ufw stays in control of
+  # which ports are reachable (published bridge ports would bypass ufw).
+  network_mode: host
+  volumes:
+    # Key pair and database. id_ed25519 is the private key: back it up, never publish it.
+    - ./data:/root
+  # No telemetry: hbbs reports OS, version and a device fingerprint to api.rustdesk.com once
+  # a day. Inside the containers that name resolves to an address Linux refuses to connect to,
+  # so nothing is sent. (Not 127.0.0.1: with host networking that is the VPS's own nginx.)
+  extra_hosts:
+    - "api.rustdesk.com:255.255.255.255"
+  restart: unless-stopped
+  security_opt:
+    - no-new-privileges:true
+  mem_limit: 256m
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+services:
+  hbbs:
+    <<: *common
+    container_name: homedesk-hbbs
+    # -k _ : only clients that know this server's key are served.
+    command: ["hbbs", "-k", "_"]
+
+  hbbr:
+    <<: *common
+    container_name: homedesk-hbbr
+    command: ["hbbr", "-k", "_"]
+    # hbbs creates the key pair that hbbr then reads.
+    depends_on:
+      - hbbs

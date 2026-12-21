@@ -1,0 +1,136 @@
+From 3774596557d1dd1535634c101e3c598f840c2d93 Mon Sep 17 00:00:00 2001
+From: lunguartem-prog <322251871+lunguartem-prog@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 16:09:17 +0300
+Subject: [PATCH 2/2] HomeDesk for Android: own application id and name, same
+ server defaults
+
+Application id ru.mlungu.homedesk, name HomeDesk, homedesk:// links. The service
+started at boot now applies the HomeDesk settings too: it never goes through the
+Flutter initialization that applies them otherwise.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+---
+ flutter/android/app/build.gradle                          | 2 +-
+ flutter/android/app/src/main/AndroidManifest.xml          | 6 +++---
+ .../main/kotlin/com/carriez/flutter_hbb/BootReceiver.kt   | 2 +-
+ .../main/kotlin/com/carriez/flutter_hbb/MainService.kt    | 8 ++++----
+ flutter/android/app/src/main/res/values/strings.xml       | 6 +++---
+ src/flutter_ffi.rs                                        | 2 ++
+ 6 files changed, 14 insertions(+), 12 deletions(-)
+
+diff --git a/flutter/android/app/build.gradle b/flutter/android/app/build.gradle
+index 07f029cf..abbef14d 100644
+--- a/flutter/android/app/build.gradle
++++ b/flutter/android/app/build.gradle
+@@ -99,7 +99,7 @@ android {
+ 
+     defaultConfig {
+         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
+-        applicationId "com.carriez.flutter_hbb"
++        applicationId "ru.mlungu.homedesk"
+         minSdkVersion 22
+         targetSdkVersion 36
+         versionCode flutterVersionCode.toInteger()
+diff --git a/flutter/android/app/src/main/AndroidManifest.xml b/flutter/android/app/src/main/AndroidManifest.xml
+index e0788184..07c9fa9b 100644
+--- a/flutter/android/app/src/main/AndroidManifest.xml
++++ b/flutter/android/app/src/main/AndroidManifest.xml
+@@ -29,7 +29,7 @@
+     <application
+         android:name=".MainApplication"
+         android:icon="@mipmap/ic_launcher"
+-        android:label="RustDesk"
++        android:label="HomeDesk"
+         android:roundIcon="@mipmap/ic_launcher"
+         android:supportsRtl="true">
+ 
+@@ -49,7 +49,7 @@
+             android:name=".InputService"
+             android:enabled="true"
+             android:exported="false"
+-            android:label="RustDesk Input"
++            android:label="HomeDesk Input"
+             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+             <intent-filter>
+                 <action android:name="android.accessibilityservice.AccessibilityService" />
+@@ -79,7 +79,7 @@
+                 <action android:name="android.intent.action.VIEW" />
+                 <category android:name="android.intent.category.DEFAULT" />
+                 <category android:name="android.intent.category.BROWSABLE" />
+-                <data android:scheme="rustdesk" />
++                <data android:scheme="homedesk" />
+             </intent-filter>
+         </activity>
+ 
+diff --git a/flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/BootReceiver.kt b/flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/BootReceiver.kt
+index 71bbba75..67185f5c 100644
+--- a/flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/BootReceiver.kt
++++ b/flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/BootReceiver.kt
+@@ -36,7 +36,7 @@ class BootReceiver : BroadcastReceiver() {
+                 action = ACT_INIT_MEDIA_PROJECTION_AND_SERVICE
+                 putExtra(EXT_INIT_FROM_BOOT, true)
+             }
+-            Toast.makeText(context, "RustDesk is Open", Toast.LENGTH_LONG).show()
++            Toast.makeText(context, "HomeDesk is Open", Toast.LENGTH_LONG).show()
+             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                 context.startForegroundService(it)
+             } else {
+diff --git a/flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/MainService.kt b/flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/MainService.kt
+index 0125b01e..a3685e28 100644
+--- a/flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/MainService.kt
++++ b/flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/MainService.kt
+@@ -47,7 +47,7 @@ import java.nio.ByteBuffer
+ import kotlin.math.max
+ import kotlin.math.min
+ 
+-const val DEFAULT_NOTIFY_TITLE = "RustDesk"
++const val DEFAULT_NOTIFY_TITLE = "HomeDesk"
+ const val DEFAULT_NOTIFY_TEXT = "Service is running"
+ const val DEFAULT_NOTIFY_ID = 1
+ const val NOTIFY_ID_OFFSET = 100
+@@ -817,13 +817,13 @@ class MainService : Service() {
+     private fun initNotification() {
+         notificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+         notificationChannel = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+-            val channelId = "RustDesk"
+-            val channelName = "RustDesk Service"
++            val channelId = "HomeDesk"
++            val channelName = "HomeDesk Service"
+             val channel = NotificationChannel(
+                 channelId,
+                 channelName, NotificationManager.IMPORTANCE_HIGH
+             ).apply {
+-                description = "RustDesk Service Channel"
++                description = "HomeDesk Service Channel"
+             }
+             channel.lightColor = Color.BLUE
+             channel.lockscreenVisibility = Notification.VISIBILITY_PRIVATE
+diff --git a/flutter/android/app/src/main/res/values/strings.xml b/flutter/android/app/src/main/res/values/strings.xml
+index eae55d59..68c2996b 100644
+--- a/flutter/android/app/src/main/res/values/strings.xml
++++ b/flutter/android/app/src/main/res/values/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">RustDesk</string>
+-    <string name="accessibility_service_description">Allow other devices to control your phone using virtual touch, when RustDesk screen sharing is established</string>
+-    <string name="foreground_service_special_use_subtype">Keeps the RustDesk remote desktop host available for authorized unattended connections and foreground notifications without starting screen capture before user approval.</string>
++    <string name="app_name">HomeDesk</string>
++    <string name="accessibility_service_description">Allow other devices to control your phone using virtual touch, when HomeDesk screen sharing is established</string>
++    <string name="foreground_service_special_use_subtype">Keeps the HomeDesk remote desktop host available for authorized unattended connections and foreground notifications without starting screen capture before user approval.</string>
+ </resources>
+diff --git a/src/flutter_ffi.rs b/src/flutter_ffi.rs
+index 6969ace0..fe0086b9 100644
+--- a/src/flutter_ffi.rs
++++ b/src/flutter_ffi.rs
+@@ -3096,6 +3096,8 @@ pub mod server_side {
+         }
+         #[cfg(not(debug_assertions))]
+         crate::platform::android_log::initialize();
++        // The boot-started service never reaches `initialize`, which applies these settings.
++        crate::homedesk::apply();
+         if let Ok(custom_client_config) = env.get_string(&custom_client_config) {
+             if !custom_client_config.is_empty() {
+                 let custom_client_config: String = custom_client_config.into();
+-- 
+2.55.0.windows.3
+

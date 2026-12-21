@@ -1,0 +1,8 @@
+dist/
+backup/
+__pycache__/
+id_ed25519
+*.env
+*.p12
+*.jks
+key.properties

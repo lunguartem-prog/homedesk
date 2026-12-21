@@ -1,0 +1,173 @@
+From 75fa437bd925d8b1368065da4192fac39eddaa95 Mon Sep 17 00:00:00 2001
+From: lunguartem-prog <322251871+lunguartem-prog@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 15:40:31 +0300
+Subject: [PATCH 1/2] HomeDesk: own name and server defaults, no official
+ updates or device registration
+
+Settings are applied from src/homedesk.rs; the remote access core is unchanged.
+Executable and installer are named HomeDesk, upstream copyright is kept, and the
+printer checkbox is removed because the printer driver is not shipped.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+---
+ flutter/lib/desktop/pages/install_page.dart |  1 -
+ flutter/windows/CMakeLists.txt              |  2 +-
+ flutter/windows/runner/Runner.rc            | 12 ++---
+ libs/portable/Cargo.toml                    |  8 ++--
+ src/common.rs                               |  1 +
+ src/homedesk.rs                             | 50 +++++++++++++++++++++
+ src/lib.rs                                  |  1 +
+ 7 files changed, 63 insertions(+), 12 deletions(-)
+ create mode 100644 src/homedesk.rs
+
+diff --git a/flutter/lib/desktop/pages/install_page.dart b/flutter/lib/desktop/pages/install_page.dart
+index 58ff028f..77a471a6 100644
+--- a/flutter/lib/desktop/pages/install_page.dart
++++ b/flutter/lib/desktop/pages/install_page.dart
+@@ -211,7 +211,6 @@ class _InstallPageBodyState extends State<_InstallPageBody>
+                   .marginOnly(bottom: 7),
+               Option(desktopicon, label: 'Create desktop icon')
+                   .marginOnly(bottom: 7),
+-              Option(printer, label: 'Install {$appName} Printer'),
+               Container(
+                   padding: EdgeInsets.all(12),
+                   decoration: BoxDecoration(
+diff --git a/flutter/windows/CMakeLists.txt b/flutter/windows/CMakeLists.txt
+index 926941b8..2a5f5cbc 100644
+--- a/flutter/windows/CMakeLists.txt
++++ b/flutter/windows/CMakeLists.txt
+@@ -4,7 +4,7 @@ project(rustdesk LANGUAGES CXX)
+ 
+ # The name of the executable created for the application. Change this to change
+ # the on-disk name of your application.
+-set(BINARY_NAME "rustdesk")
++set(BINARY_NAME "HomeDesk")
+ 
+ # Explicitly opt into modern CMake behaviors to avoid warnings with recent
+ # versions of CMake.
+diff --git a/flutter/windows/runner/Runner.rc b/flutter/windows/runner/Runner.rc
+index 88d18544..e9229de0 100644
+--- a/flutter/windows/runner/Runner.rc
++++ b/flutter/windows/runner/Runner.rc
+@@ -89,13 +89,13 @@ BEGIN
+     BEGIN
+         BLOCK "040904e4"
+         BEGIN
+-            VALUE "CompanyName", "Purslane Tech Pte. Ltd." "\0"
+-            VALUE "FileDescription", "RustDesk Remote Desktop" "\0"
++            VALUE "CompanyName", "HomeDesk" "\0"
++            VALUE "FileDescription", "HomeDesk Remote Desktop" "\0"
+             VALUE "FileVersion", VERSION_AS_STRING "\0"
+-            VALUE "InternalName", "rustdesk" "\0"
+-            VALUE "LegalCopyright", "Copyright © 2026 Purslane Tech Pte. Ltd. All rights reserved." "\0"
+-            VALUE "OriginalFilename", "rustdesk.exe" "\0"
+-            VALUE "ProductName", "RustDesk" "\0"
++            VALUE "InternalName", "HomeDesk" "\0"
++            VALUE "LegalCopyright", "Copyright © 2026 Purslane Tech Pte. Ltd. (RustDesk). Modified as HomeDesk, AGPL-3.0." "\0"
++            VALUE "OriginalFilename", "HomeDesk.exe" "\0"
++            VALUE "ProductName", "HomeDesk" "\0"
+             VALUE "ProductVersion", VERSION_AS_STRING "\0"
+         END
+     END
+diff --git a/libs/portable/Cargo.toml b/libs/portable/Cargo.toml
+index 0127e0de..d8932656 100644
+--- a/libs/portable/Cargo.toml
++++ b/libs/portable/Cargo.toml
+@@ -27,10 +27,10 @@ windows = { version = "0.61", features = [
+ native-windows-gui = {version = "1.0", default-features = false, features = ["animation-timer", "image-decoder"]}
+ 
+ [package.metadata.winres]
+-LegalCopyright = "Copyright © 2026 Purslane Tech Pte. Ltd. All rights reserved."
+-ProductName = "RustDesk"
+-OriginalFilename = "rustdesk.exe"
+-FileDescription = "RustDesk Remote Desktop"
++LegalCopyright = "Copyright © 2026 Purslane Tech Pte. Ltd. (RustDesk). Modified as HomeDesk, AGPL-3.0."
++ProductName = "HomeDesk"
++OriginalFilename = "HomeDesk.exe"
++FileDescription = "HomeDesk Remote Desktop"
+ #ProductVersion = ""
+ 
+ [target.'cfg(target_os="windows")'.build-dependencies]
+diff --git a/src/common.rs b/src/common.rs
+index b017dd11..b205cd64 100644
+--- a/src/common.rs
++++ b/src/common.rs
+@@ -2516,6 +2516,7 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
+ }
+ 
+ pub fn load_custom_client() {
++    crate::homedesk::apply();
+     #[cfg(debug_assertions)]
+     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
+         read_custom_client(data.trim());
+diff --git a/src/homedesk.rs b/src/homedesk.rs
+new file mode 100644
+index 00000000..fca079fa
+--- /dev/null
++++ b/src/homedesk.rs
+@@ -0,0 +1,50 @@
++//! HomeDesk: personal build of RustDesk (AGPL-3.0).
++//!
++//! Everything that makes this build different at runtime is set here, through the settings maps
++//! that RustDesk already provides for custom clients. The remote access core is not changed.
++
++use base::config::keys;
++use hbb_common::config;
++
++const APP_NAME: &str = "HomeDesk";
++
++/// Own server. These are defaults: they can be changed in the application's network settings,
++/// and clearing them there brings these values back (never the public RustDesk servers).
++const SERVER: &str = "38.135.122.195";
++/// Public key of that server (`id_ed25519.pub`). It is not a secret.
++const KEY: &str = "DAFqDZg6wtmP+iUDg9jZoLwr6U8TAMR+fDK0CkeZ2Yc=";
++
++pub fn apply() {
++    *config::APP_NAME.write().unwrap() = APP_NAME.to_owned();
++
++    // DEFAULT_*: used while the user has not set a value of their own.
++    {
++        let mut defaults = config::DEFAULT_SETTINGS.write().unwrap();
++        defaults.insert(
++            keys::OPTION_CUSTOM_RENDEZVOUS_SERVER.to_owned(),
++            SERVER.to_owned(),
++        );
++        defaults.insert(keys::OPTION_KEY.to_owned(), KEY.to_owned());
++    }
++    // Russian interface unless the user picks another language.
++    config::DEFAULT_LOCAL_SETTINGS
++        .write()
++        .unwrap()
++        .insert("lang".to_owned(), "ru".to_owned());
++
++    // OVERWRITE_* wins over the user's configuration file: no updates from official sources.
++    config::OVERWRITE_SETTINGS
++        .write()
++        .unwrap()
++        .insert(keys::OPTION_ALLOW_AUTO_UPDATE.to_owned(), "N".to_owned());
++    config::OVERWRITE_LOCAL_SETTINGS
++        .write()
++        .unwrap()
++        .insert(keys::OPTION_ENABLE_CHECK_UPDATE.to_owned(), "N".to_owned());
++
++    // No device registration: no heartbeat and no system information sent to an API server.
++    config::BUILTIN_SETTINGS
++        .write()
++        .unwrap()
++        .insert(config::keys::OPTION_REGISTER_DEVICE.to_owned(), "N".to_owned());
++}
+diff --git a/src/lib.rs b/src/lib.rs
+index f6e48a1b..f83c3da4 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -49,6 +49,7 @@ mod clipboard;
+ #[cfg(not(any(target_os = "android", target_os = "ios")))]
+ pub mod core_main;
+ mod custom_server;
++mod homedesk;
+ mod lang;
+ #[cfg(not(any(target_os = "android", target_os = "ios")))]
+ mod port_forward;
+-- 
+2.55.0.windows.3
+
