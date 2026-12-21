@@ -39,6 +39,8 @@ echo "== Flutter packages"
 (cd flutter && flutter pub get --enforce-lockfile)
 
 echo "== Rust library"
+# Cargo keeps the previous build date unless it sees a changed Cargo.toml.
+touch Cargo.toml
 bash flutter/ndk_arm64.sh
 jni=flutter/android/app/src/main/jniLibs/arm64-v8a
 mkdir -p "$jni"

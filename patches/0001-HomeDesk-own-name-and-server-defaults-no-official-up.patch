@@ -1,8 +1,8 @@
-From 75fa437bd925d8b1368065da4192fac39eddaa95 Mon Sep 17 00:00:00 2001
-From: lunguartem-prog <322251871+lunguartem-prog@users.noreply.github.com>
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Artem <lunguartem@gmail.com>
 Date: Fri, 11 Dec 2026 15:40:31 +0300
-Subject: [PATCH 1/2] HomeDesk: own name and server defaults, no official
- updates or device registration
+Subject: [PATCH] HomeDesk: own name and server defaults, no official updates
+ or device registration
 
 Settings are applied from src/homedesk.rs; the remote access core is unchanged.
 Executable and installer are named HomeDesk, upstream copyright is kept, and the

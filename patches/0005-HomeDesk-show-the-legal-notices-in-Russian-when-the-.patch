@@ -1,0 +1,27 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: lunguartem-prog <322251871+lunguartem-prog@users.noreply.github.com>
+Date: Mon, 21 Dec 2026 16:46:34 +0300
+Subject: [PATCH] HomeDesk: show the legal notices in Russian when the
+ interface is Russian
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+---
+ flutter/lib/homedesk/about.dart | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/flutter/lib/homedesk/about.dart b/flutter/lib/homedesk/about.dart
+index fe941eb9..942cae6c 100644
+--- a/flutter/lib/homedesk/about.dart
++++ b/flutter/lib/homedesk/about.dart
+@@ -14,7 +14,7 @@ const _licensesAsset = 'assets/licenses.txt';
+ 
+ // Not in src/lang: translate() replaces "RustDesk" with the application name, and these
+ // notices have to name the original program.
+-bool get _russian => translate('Yes') == 'Да';
++bool get _russian => translate('Language') == 'Язык';
+ 
+ /// The notices for an About screen. [color] is the text colour on a coloured background.
+ class HomeDeskNotices extends StatelessWidget {
+-- 
+2.55.0.windows.3
+

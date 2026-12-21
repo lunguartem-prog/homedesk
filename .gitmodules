@@ -1,4 +1,4 @@
 [submodule "client"]
 	path = client
 	url = https://github.com/lunguartem-prog/homedesk-client.git
-	branch = homedesk-next
+	branch = homedesk
