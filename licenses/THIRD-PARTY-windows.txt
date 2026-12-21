@@ -2959,45 +2959,45 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-asn1-rs-impl 0.2.0 [MIT/Apache-2.0] https://github.com/rusticata/asn1-rs.git
-async-compression 0.4.32 [MIT OR Apache-2.0] https://github.com/Nullus157/async-compression
-clipboard-win 5.4.0 [BSL-1.0] https://github.com/DoumanAsh/clipboard-win
-compression-codecs 0.4.31 [MIT OR Apache-2.0] https://github.com/Nullus157/async-compression
-compression-core 0.4.29 [MIT OR Apache-2.0] https://github.com/Nullus157/async-compression
-crc-catalog 2.4.0 [MIT OR Apache-2.0] https://github.com/akhilles/crc-catalog.git
-dart-sys 4.1.5 [MIT OR Apache-2.0] https://github.com/dart-sys/dart-sys
-dasp 0.11.0 [MIT OR Apache-2.0] https://github.com/rustaudio/dasp.git
-dasp_envelope 0.11.0 [MIT OR Apache-2.0] https://github.com/rustaudio/dasp.git
-dasp_frame 0.11.0 [MIT OR Apache-2.0] https://github.com/rustaudio/dasp.git
-dasp_interpolate 0.11.0 [MIT OR Apache-2.0] https://github.com/rustaudio/dasp.git
-dasp_peak 0.11.0 [MIT OR Apache-2.0] https://github.com/rustaudio/dasp.git
-dasp_ring_buffer 0.11.0 [MIT OR Apache-2.0] https://github.com/rustaudio/dasp.git
-dasp_rms 0.11.0 [MIT OR Apache-2.0] https://github.com/rustaudio/dasp.git
-dasp_sample 0.11.0 [MIT OR Apache-2.0] https://github.com/rustaudio/sample.git
-dasp_signal 0.11.0 [MIT OR Apache-2.0] https://github.com/rustaudio/dasp.git
-dasp_slice 0.11.0 [MIT OR Apache-2.0] https://github.com/rustaudio/dasp.git
-dasp_window 0.11.1 [MIT OR Apache-2.0] https://github.com/rustaudio/dasp.git
+asn1-rs-impl 0.2.0 [MIT/Apache-2.0] https://github.com/rusticata/asn1-rs.git (authors: Pierre Chifflier <chifflier@wzdftpd.net>)
+async-compression 0.4.32 [MIT OR Apache-2.0] https://github.com/Nullus157/async-compression (authors: Wim Looman <wim@nemo157.com>, Allen Bui <fairingrey@gmail.com>)
+clipboard-win 5.4.0 [BSL-1.0] https://github.com/DoumanAsh/clipboard-win (authors: Douman <douman@gmx.se>)
+compression-codecs 0.4.31 [MIT OR Apache-2.0] https://github.com/Nullus157/async-compression (authors: Wim Looman <wim@nemo157.com>, Allen Bui <fairingrey@gmail.com>)
+compression-core 0.4.29 [MIT OR Apache-2.0] https://github.com/Nullus157/async-compression (authors: Wim Looman <wim@nemo157.com>, Allen Bui <fairingrey@gmail.com>)
+crc-catalog 2.4.0 [MIT OR Apache-2.0] https://github.com/akhilles/crc-catalog.git (authors: Akhil Velagapudi <akhilvelagapudi@gmail.com>)
+dart-sys 4.1.5 [MIT OR Apache-2.0] https://github.com/dart-sys/dart-sys (authors: Patrik Buhring <patrikbuhring@gmail.com>, Mark Gutenberger <gutenfries@gmail.com>)
+dasp 0.11.0 [MIT OR Apache-2.0] https://github.com/rustaudio/dasp.git (authors: mitchmindtree <mitchell.nordine@gmail.com>)
+dasp_envelope 0.11.0 [MIT OR Apache-2.0] https://github.com/rustaudio/dasp.git (authors: mitchmindtree <mitchell.nordine@gmail.com>)
+dasp_frame 0.11.0 [MIT OR Apache-2.0] https://github.com/rustaudio/dasp.git (authors: mitchmindtree <mitchell.nordine@gmail.com>)
+dasp_interpolate 0.11.0 [MIT OR Apache-2.0] https://github.com/rustaudio/dasp.git (authors: mitchmindtree <mitchell.nordine@gmail.com>)
+dasp_peak 0.11.0 [MIT OR Apache-2.0] https://github.com/rustaudio/dasp.git (authors: mitchmindtree <mitchell.nordine@gmail.com>)
+dasp_ring_buffer 0.11.0 [MIT OR Apache-2.0] https://github.com/rustaudio/dasp.git (authors: mitchmindtree <mitchell.nordine@gmail.com>)
+dasp_rms 0.11.0 [MIT OR Apache-2.0] https://github.com/rustaudio/dasp.git (authors: mitchmindtree <mitchell.nordine@gmail.com>)
+dasp_sample 0.11.0 [MIT OR Apache-2.0] https://github.com/rustaudio/sample.git (authors: mitchmindtree <mitchell.nordine@gmail.com>)
+dasp_signal 0.11.0 [MIT OR Apache-2.0] https://github.com/rustaudio/dasp.git (authors: mitchmindtree <mitchell.nordine@gmail.com>)
+dasp_slice 0.11.0 [MIT OR Apache-2.0] https://github.com/rustaudio/dasp.git (authors: mitchmindtree <mitchell.nordine@gmail.com>)
+dasp_window 0.11.1 [MIT OR Apache-2.0] https://github.com/rustaudio/dasp.git (authors: mitchmindtree <mitchell.nordine@gmail.com>)
 default_net 0.1.0 [no licence declared] git+https://github.com/rustdesk-org/default_net
-dlopen_derive 0.1.4 [MIT] registry+https://github.com/rust-lang/crates.io-index
-enum-map 2.7.3 [MIT OR Apache-2.0] https://codeberg.org/xfix/enum-map
-enum-map-derive 0.17.0 [MIT OR Apache-2.0] https://codeberg.org/xfix/enum-map
-error-code 3.2.0 [BSL-1.0] https://github.com/DoumanAsh/error-code
+dlopen_derive 0.1.4 [MIT] registry+https://github.com/rust-lang/crates.io-index (authors: Szymon Wieloch <szymon.wieloch@gmail.com>)
+enum-map 2.7.3 [MIT OR Apache-2.0] https://codeberg.org/xfix/enum-map (authors: Kamila Borowska <kamila@borowska.pw>)
+enum-map-derive 0.17.0 [MIT OR Apache-2.0] https://codeberg.org/xfix/enum-map (authors: Kamila Borowska <kamila@borowska.pw>)
+error-code 3.2.0 [BSL-1.0] https://github.com/DoumanAsh/error-code (authors: Douman <douman@gmx.se>)
 flutter_rust_bridge 1.80.1 [MIT] https://github.com/fzyzcjy/flutter_rust_bridge
 flutter_rust_bridge_macros 1.82.6 [MIT] https://github.com/fzyzcjy/flutter_rust_bridge
 fon 0.6.0 [Apache-2.0 OR MIT OR BSL-1.0] https://github.com/ardaku/fon
 hwcodec 0.8.0 [no licence declared] git+https://github.com/rustdesk-org/hwcodec
 impersonate_system 0.1.0 [no licence declared] git+https://github.com/rustdesk-org/impersonate-system
-memalloc 0.1.0 [MIT] https://github.com/reem/rust-memalloc.git
-qrcodegen 1.8.0 [MIT] https://github.com/nayuki/QR-Code-generator
-repng 0.2.2 [MIT] https://github.com/quadrupleslap/repng
-serial 0.4.0 [MIT] https://github.com/dcuddeback/serial-rs
-shared_memory 0.12.4 [MIT OR Apache-2.0] https://github.com/elast0ny/shared_memory-rs
-stunclient 0.4.1 [MIT/Apache-2.0] https://github.com/vi/rust-stunclient
-webm 1.1.0 [MPL-2.0] https://github.com/DiamondLovesYou/rust-webm.git
-webm-sys 1.0.4 [MPL-2.0] https://github.com/DiamondLovesYou/rust-webm.git
-win-sys 0.3.1 [MIT OR Apache-2.0] https://github.com/elast0ny/win-sys
-windows_x86_64_msvc 0.34.0 [MIT OR Apache-2.0] https://github.com/microsoft/windows-rs
-yasna 0.5.2 [MIT OR Apache-2.0] https://github.com/qnighy/yasna.rs
+memalloc 0.1.0 [MIT] https://github.com/reem/rust-memalloc.git (authors: Jonathan Reem <jonathan.reem@gmail.com>)
+qrcodegen 1.8.0 [MIT] https://github.com/nayuki/QR-Code-generator (authors: Project Nayuki)
+repng 0.2.2 [MIT] https://github.com/quadrupleslap/repng (authors: Ram Kaniyur <quadrupleslap@gmail.com>)
+serial 0.4.0 [MIT] https://github.com/dcuddeback/serial-rs (authors: David Cuddeback <david.cuddeback@gmail.com>)
+shared_memory 0.12.4 [MIT OR Apache-2.0] https://github.com/elast0ny/shared_memory-rs (authors: ElasT0ny <elast0ny00@gmail.com>)
+stunclient 0.4.1 [MIT/Apache-2.0] https://github.com/vi/rust-stunclient (authors: Vitaly _Vi Shukela <vi0oss@gmail.com>)
+webm 1.1.0 [MPL-2.0] https://github.com/DiamondLovesYou/rust-webm.git (authors: Kornel Lesiński <kornel@geekhood.net>, Richard Diamond <wichard@vitalitystudios.com>)
+webm-sys 1.0.4 [MPL-2.0] https://github.com/DiamondLovesYou/rust-webm.git (authors: Kornel Lesiński <kornel@geekhood.net>, Richard Diamond <wichard@vitalitystudios.com>)
+win-sys 0.3.1 [MIT OR Apache-2.0] https://github.com/elast0ny/win-sys (authors: ElasT0ny <elast0ny00@gmail.com>)
+windows_x86_64_msvc 0.34.0 [MIT OR Apache-2.0] https://github.com/microsoft/windows-rs (authors: Microsoft)
+yasna 0.5.2 [MIT OR Apache-2.0] https://github.com/qnighy/yasna.rs (authors: Masaki Hara <ackie.h.gmai@gmail.com>)
 zune-inflate 0.2.54 [MIT OR Apache-2.0 OR Zlib] registry+https://github.com/rust-lang/crates.io-index
 
 (no licence file in the package)

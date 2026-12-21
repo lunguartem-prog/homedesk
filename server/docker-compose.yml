@@ -36,6 +36,14 @@ services:
     <<: *common
     container_name: homedesk-hbbr
     command: ["hbbr", "-k", "_"]
+    # Speed limits in Mbit/s. TOTAL covers all relayed sessions together, SINGLE one session (both directions).
+    # LIMIT_SPEED replaces the session limit after DOWNGRADE_START_CHECK: keep it at or below SINGLE, the default 32
+    # would raise the limit of a long session instead of lowering it.
+    environment:
+      TOTAL_BANDWIDTH: "10"
+      SINGLE_BANDWIDTH: "5"
+      LIMIT_SPEED: "5"
+    cpus: 0.5
     # hbbs creates the key pair that hbbr then reads.
     depends_on:
       - hbbs
