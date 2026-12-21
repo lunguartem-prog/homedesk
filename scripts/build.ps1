@@ -10,6 +10,11 @@ $client = "$root\client"
 $lock = "$client\flutter\pubspec.lock"
 $lockBytes = [IO.File]::ReadAllBytes($lock)
 
+# Licence texts shown by About > Licences (not committed in the client).
+$bundle = "$client\flutter\assets\licenses.txt"
+$texts = "$root\LICENSE", "$root\licenses\THIRD-PARTY-windows.txt" | ForEach-Object { [IO.File]::ReadAllText($_) }
+[IO.File]::WriteAllText($bundle, ($texts -join "`n`n"))
+
 Push-Location "$client\flutter"
 try {
     flutter pub get --enforce-lockfile
@@ -24,6 +29,7 @@ try {
 } finally {
     Pop-Location
     [IO.File]::WriteAllBytes($lock, $lockBytes)
+    Remove-Item $bundle -ErrorAction SilentlyContinue
 }
 
 # No usbmmidd (virtual display) and no printer driver: they are never downloaded here.
@@ -34,4 +40,6 @@ New-Item -ItemType Directory -Force $dist | Out-Null
 Get-ChildItem $dist -Force | Remove-Item -Recurse -Force
 Copy-Item "$release\*" $dist -Recurse
 Copy-Item "$client\LICENCE" "$dist\LICENCE.txt"
+Copy-Item "$root\NOTICE.md" "$dist\NOTICE.txt"
+Copy-Item "$root\licenses\THIRD-PARTY-windows.txt" $dist
 Write-Output "Built: $dist"

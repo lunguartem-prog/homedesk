@@ -28,6 +28,8 @@ for f in src/bridge_generated.rs src/bridge_generated.io.rs \
     cmp -s "$WIN/$f" "$SRC/$f" || cp "$WIN/$f" "$SRC/$f"
 done
 git -C "$SRC" log -1 --format='   %h %s'
+# Licence texts shown by About > Licences (not committed in the client).
+cat "$PROJECT/LICENSE" "$PROJECT/licenses/THIRD-PARTY-android.txt" > "$SRC/flutter/assets/licenses.txt"
 
 echo "== native dependencies (vcpkg, first run takes long)"
 cd "$SRC"
